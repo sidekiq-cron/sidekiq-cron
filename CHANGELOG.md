@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file.
 
+- **WARNING** `config.enabled = false` now also stops the poller, so a disabled process no longer enqueues cron jobs. To only skip loading the schedule file, set `config.cron_schedule_file = nil` instead.
+
 ## 2.4.0
 
 - Fix reflected XSS on Sidekiq-UI (https://github.com/sidekiq-cron/sidekiq-cron/pull/568)

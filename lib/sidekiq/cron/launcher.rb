@@ -15,7 +15,9 @@ module Sidekiq
         config[:cron_poll_interval] = Sidekiq::Cron.configuration.cron_poll_interval.to_i
         config[:cron_poll_process_count] = Sidekiq::Cron.configuration.cron_poll_process_count
 
-        @cron_poller = Sidekiq::Cron::Poller.new(config) if config[:cron_poll_interval] > 0
+        if Sidekiq::Cron.configuration.enabled && config[:cron_poll_interval] > 0
+          @cron_poller = Sidekiq::Cron::Poller.new(config)
+        end
         super
       end
 
