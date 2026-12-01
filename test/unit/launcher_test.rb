@@ -32,5 +32,12 @@ describe 'Cron launcher' do
       Sidekiq::Cron.configuration.cron_poll_interval = 0
       Sidekiq::Launcher.new(Sidekiq::Options.config)
     end
+
+    it 'does not initialize the poller when Sidekiq-Cron is disabled' do
+      Sidekiq::Cron::Poller.expects(:new).never
+
+      Sidekiq::Cron.configuration.enabled = false
+      Sidekiq::Launcher.new(Sidekiq::Options.config)
+    end
   end
 end

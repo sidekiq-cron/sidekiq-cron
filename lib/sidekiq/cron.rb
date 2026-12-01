@@ -15,7 +15,7 @@ module Sidekiq
 
     class Configuration
       # Whether Sidekiq-Cron is enabled. When set to false, the schedule file will not be loaded
-      # on startup. Defaults to true.
+      # on startup and the poller will not run. Defaults to true.
       attr_accessor :enabled
 
       # The interval, in seconds, at which to poll for scheduled cron jobs.
