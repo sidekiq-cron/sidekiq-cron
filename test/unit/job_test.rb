@@ -1476,6 +1476,17 @@ describe "Cron Job" do
     it "be destroyed removed job that not exists in args" do
       assert_equal Sidekiq::Cron::Job.destroy_removed_jobs(["ContinueRemainingScheduleJob"]), ["WillBeErasedJob"], "Should be destroyed WillBeErasedJob"
     end
+
+    it "accepts symbols as names" do
+      assert_equal ["WillBeErasedJob"], Sidekiq::Cron::Job.destroy_removed_jobs([:ContinueRemainingScheduleJob])
+    end
+
+    it "destroys jobs with the same name in all namespaces" do
+      Sidekiq::Cron::Job.create(name: "WillBeErasedJob", namespace: "other", cron: "* * * * *", klass: "CronTestClass", source: "schedule")
+      Sidekiq::Cron::Job.destroy_removed_jobs(["ContinueRemainingScheduleJob"])
+
+      assert_equal ["ContinueRemainingDynamicJob", "ContinueRemainingScheduleJob"], Sidekiq::Cron::Job.all("*").map(&:name).sort
+    end
   end
 
   describe "test of enqueue" do
