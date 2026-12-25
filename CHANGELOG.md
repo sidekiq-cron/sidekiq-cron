@@ -3,6 +3,7 @@
 All notable changes to this project will be documented in this file.
 
 - **WARNING** `config.enabled = false` now also stops the poller, so a disabled process no longer enqueues cron jobs. To only skip loading the schedule file, set `config.cron_schedule_file = nil` instead.
+- Fix `load_from_hash!` with symbol keys recreating all jobs, and keeping removed jobs that have the same name in several namespaces (https://github.com/sidekiq-cron/sidekiq-cron/pull/587)
 
 ## 2.4.0
 

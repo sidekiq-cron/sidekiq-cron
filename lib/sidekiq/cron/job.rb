@@ -551,17 +551,10 @@ module Sidekiq
         scan_namespace = namespace || '*'
         
         current_jobs = Sidekiq::Cron::Job.all(scan_namespace).filter_map { |j| j if j.source == "schedule" }
-        current_job_names = current_jobs.map(&:name)
-        removed_job_names = current_job_names - new_job_names
-        removed_job_names.each do |j|
-          job_to_destroy = current_jobs.detect { |job| job.name == j }
-
-          Sidekiq::Cron::Job.destroy(
-            job_to_destroy.name,
-            job_to_destroy.namespace
-          )
-        end
-        removed_job_names
+        new_job_names = new_job_names.map(&:to_s)
+        removed_jobs = current_jobs.reject { |job| new_job_names.include?(job.name) }
+        removed_jobs.each { |job| Sidekiq::Cron::Job.destroy(job.name, job.namespace) }
+        removed_jobs.map(&:name)
       end
 
       # Parse cron specification '* * * * *' and returns
